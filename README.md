@@ -33,3 +33,4 @@ Lab targets: see [docs/04-lab-setup.md](docs/04-lab-setup.md).
 - [Resources](docs/05-resources.md)
 - [Learning log](docs/06-learning-log.md)
 - [Exploit write-up: vsftpd 2.3.4 backdoor](docs/07-exploit-vsftpd-backdoor.md)
+- [Exploit write-up: Samba username map script injection](docs/08-exploit-samba-usermap.md)

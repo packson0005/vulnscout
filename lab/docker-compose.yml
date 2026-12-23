@@ -22,5 +22,7 @@ services:
       - "127.0.0.1:20023:23"   # telnet
       - "127.0.0.1:20080:80"   # Apache 2.2.8
       - "127.0.0.1:20445:445"  # Samba
+      - "127.0.0.1:445:445"    # Samba, also on its real port (some tools insist on 139/445)
       - "127.0.0.1:23306:3306" # MySQL
       - "127.0.0.1:26200:6200" # vsftpd 2.3.4 backdoor shell (opens only when triggered)
+      - "127.0.0.1:24445:4445" # Samba username-map-script bind shell (opens only when triggered)
