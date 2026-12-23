@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+reports/*.json
+.env
+*.sqlite
+cache/
+reports/*.html
+private/

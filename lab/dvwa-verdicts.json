@@ -1,0 +1,14 @@
+{
+  "127.0.0.1:8081": {
+    "CVE-2021-40438": {"status": "not_applicable", "evidence": "Needs mod_proxy, which is not loaded (apache2ctl -M)."},
+    "CVE-2024-38475": {"status": "not_applicable", "evidence": "Needs mod_rewrite, which is not loaded."},
+    "CVE-2024-38474": {"status": "not_applicable", "evidence": "Needs mod_rewrite, which is not loaded."},
+    "CVE-2019-0211": {"status": "likely", "evidence": "The affected prefork module is loaded, and the package changelog (2.4.25-3+deb9u5) lists no fix. Attacker must already run code on the server. Not exploited."},
+    "CVE-2021-44790": {"status": "not_applicable", "evidence": "Needs mod_lua, which is not loaded."},
+    "CVE-2023-25690": {"status": "not_applicable", "evidence": "Needs mod_proxy, which is not loaded."},
+    "CVE-2021-26691": {"status": "not_applicable", "evidence": "Needs mod_session, which is not loaded."},
+    "CVE-2017-9788": {"status": "not_applicable", "evidence": "Debian fixed it in 2.4.25-3+deb9u2; the lab has deb9u5."},
+    "CVE-2022-23943": {"status": "not_applicable", "evidence": "Needs mod_sed, which is not loaded."},
+    "CVE-2017-3167": {"status": "not_applicable", "evidence": "Debian fixed it in 2.4.25-3+deb9u1; the lab has deb9u5."}
+  }
+}

@@ -1,0 +1,25 @@
+# Intentionally vulnerable targets. NEVER bind these to 0.0.0.0.
+services:
+  juiceshop:
+    image: bkimminich/juice-shop
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  dvwa:
+    image: vulnerables/web-dvwa
+    platform: linux/amd64
+    ports:
+      - "127.0.0.1:8081:80"
+
+  metasploitable:
+    image: tleemcjr/metasploitable2
+    platform: linux/amd64
+    profiles: ["heavy"]
+    command: sh -c "/bin/services.sh && tail -f /dev/null"
+    ports:
+      - "127.0.0.1:20021:21"   # vsftpd 2.3.4
+      - "127.0.0.1:20022:22"   # OpenSSH 4.7
+      - "127.0.0.1:20023:23"   # telnet
+      - "127.0.0.1:20080:80"   # Apache 2.2.8
+      - "127.0.0.1:20445:445"  # Samba
+      - "127.0.0.1:23306:3306" # MySQL

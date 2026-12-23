@@ -1,0 +1,2 @@
+# Extra hosts you OWN or have WRITTEN permission to scan (one IP or CIDR per line).
+# Loopback and private ranges are already allowed.

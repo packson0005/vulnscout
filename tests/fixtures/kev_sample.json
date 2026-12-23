@@ -1,0 +1,56 @@
+{
+ "title": "CISA Catalog of Known Exploited Vulnerabilities",
+ "catalogVersion": "2026.12.15",
+ "dateReleased": "2026-12-15T17:48:53.3599Z",
+ "count": 3,
+ "vulnerabilities": [
+  {
+   "cveID": "CVE-2024-38475",
+   "vendorProject": "Apache",
+   "product": "HTTP Server",
+   "vulnerabilityName": "Apache HTTP Server Improper Escaping of Output Vulnerability",
+   "dateAdded": "2025-05-01",
+   "shortDescription": "Apache HTTP Server contains an improper escaping of output vulnerability in mod_rewrite that allows an attacker to map URLs to filesystem locations that are permitted to be served by the server but are not intentionally/directly reachable by any URL, resulting in code execution or source code disclosure.",
+   "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+   "dueDate": "2025-05-22",
+   "knownRansomwareCampaignUse": "Unknown",
+   "forensicTriage": "No",
+   "notes": "This vulnerability affects a common open-source component, third-party library, or a protocol used by different products. Please check with specific vendors for information on patching status. For more information, please see: https://httpd.apache.org/security/vulnerabilities_24.html ; https://nvd.nist.gov/vuln/detail/CVE-2024-38475",
+   "cwes": [
+    "CWE-116"
+   ]
+  },
+  {
+   "cveID": "CVE-2021-40438",
+   "vendorProject": "Apache",
+   "product": "Apache",
+   "vulnerabilityName": "Apache HTTP Server-Side Request Forgery (SSRF)",
+   "dateAdded": "2021-12-01",
+   "shortDescription": "A crafted request uri-path can cause mod_proxy to forward the request to an origin server choosen by the remote user. This issue affects Apache HTTP Server 2.4.48 and earlier.",
+   "requiredAction": "Apply updates per vendor instructions.",
+   "dueDate": "2021-12-15",
+   "knownRansomwareCampaignUse": "Known",
+   "forensicTriage": "No",
+   "notes": "https://nvd.nist.gov/vuln/detail/CVE-2021-40438",
+   "cwes": [
+    "CWE-918"
+   ]
+  },
+  {
+   "cveID": "CVE-2019-0211",
+   "vendorProject": "Apache",
+   "product": "HTTP Server",
+   "vulnerabilityName": "Apache HTTP Server Privilege Escalation Vulnerability",
+   "dateAdded": "2021-11-03",
+   "shortDescription": "Apache HTTP Server, with MPM event, worker or prefork, code executing in less-privileged child processes or threads (including scripts executed by an in-process scripting interpreter) could execute code with the privileges of the parent process (usually root) by manipulating the scoreboard.",
+   "requiredAction": "Apply updates per vendor instructions.",
+   "dueDate": "2022-05-03",
+   "knownRansomwareCampaignUse": "Unknown",
+   "forensicTriage": "No",
+   "notes": "https://nvd.nist.gov/vuln/detail/CVE-2019-0211",
+   "cwes": [
+    "CWE-416"
+   ]
+  }
+ ]
+}
