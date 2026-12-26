@@ -12,6 +12,44 @@
 | Test coverage | Every module has tests; all pass offline | `python -m unittest` |
 | Documentation | A stranger can install + run in < 5 min | Ask a classmate |
 
+### Measured results (lab, 2026-12-26, 9 ports: 445, 3000, 8081, 20021-20023, 20080, 20445, 23306)
+
+Built Nmap 7.993 from source (no `sudo`: compiled with Xcode's existing command-line tools,
+installed to `~/.local/nmap-7.993`) since it was not already on the machine, then ran
+`nmap -sT -sV --version-intensity 7` against the same ports VulnScout scanned.
+
+| Metric | Target | Result | Verdict |
+|---|---|---|---|
+| Open-port accuracy | ≥ 98% | **9/9 = 100%** — both tools agree every port is open | ✅ met |
+| Service fingerprint accuracy | ≥ 80% | **4/8 = 50%** (excludes port 3000; neither tool names an app with no `Server:` header) | ❌ missed |
+
+Port-by-port fingerprint comparison:
+
+| Port | Real service | Nmap said | VulnScout said |
+|---|---|---|---|
+| 8081 | Apache 2.4.25 | ✅ Apache httpd 2.4.25 | ✅ apache_http_server 2.4.25 |
+| 20021 | vsftpd 2.3.4 | ✅ vsftpd 2.3.4 | ✅ vsftpd 2.3.4 |
+| 20022 | OpenSSH 4.7p1 | ✅ OpenSSH 4.7p1 | ✅ openssh 4.7p1 |
+| 20080 | Apache 2.2.8 | ✅ Apache httpd 2.2.8 | ✅ apache_http_server 2.2.8 |
+| 20023 | Linux telnetd | ✅ telnet | ❌ unknown |
+| 445 / 20445 | Samba smbd 3.0.20 | ✅ Samba smbd 3.X-4.X | ❌ unknown (service name only) |
+| 23306 | MySQL 5.0.51a | ✅ MySQL 5.0.51a-3ubuntu5 | ❌ unknown |
+| 3000 | Juice Shop (silent) | ⚠️ guessed "ppp?" (wrong) | — correctly says nothing |
+
+**Why VulnScout lost 4 of 8:** it only ever sends one passive read plus a single HTTP `HEAD`
+probe (see [banner.py](../vulnscout/banner.py)), and only matches banners against a short,
+hand-written regex list (see [fingerprint.py](../vulnscout/fingerprint.py)). Nmap ships
+hundreds of protocol-specific probes (it speaks SMB's own negotiate handshake, reads
+telnet's option-negotiation bytes, and parses MySQL's binary greeting packet even without
+the exact plugin-name string VulnScout's regex requires) built from a database refined over
+20+ years. One place VulnScout did better: on port 3000, faced with a server that gives no
+name at all, Nmap guessed wrong ("ppp?") while VulnScout correctly said nothing — a smaller,
+honest tool can beat a bigger one by refusing to bluff.
+
+**Next step:** add an SMB negotiate probe, a telnet-options rule, and a MySQL handshake
+parser that doesn't require the auth-plugin name, closing most of this gap. See the Dec 26
+entry in [the learning log](06-learning-log.md).
+
 ## 2. Risk prioritization matrix (Phase 3)
 
 Three signals:

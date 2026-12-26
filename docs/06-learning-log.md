@@ -44,3 +44,11 @@ Write 3–5 lines after every session.
 - Feeds move: since 2026-12-15 the totals went from 119 CVEs / 87 critical+high / 8 P1 to 118 / 86 / 9. CVE-2024-38474 joined KEV and became P1.
 - If a version is not in NVD's product list, "0 CVEs" means "unknown", not "safe".
 - A server's banner is untrusted input. Without escaping, a hostile server could put a script into our report (XSS).
+
+## 2026-12-26 — Comparing VulnScout against Nmap
+- Nmap wasn't installed and the official installer needs an admin password typed into a GUI prompt, which no terminal tool (including another AI I asked for a second opinion) can supply. Built Nmap 7.993 from its official source tarball instead, using the Xcode command-line tools already on the Mac: no `sudo`, no password, installed only into `~/.local/nmap-7.993`.
+- Ran both tools against the same 9 lab ports. **Open-port detection: 9/9, both agree (100%, beats the 98% goal).**
+- **Service fingerprint accuracy: 4/8 correct (50%), below the 80% goal.** Full breakdown in [02-metrics-and-matrices.md](02-metrics-and-matrices.md).
+- VulnScout missed telnet, Samba, and old-style MySQL — the same three from the Dec 23 homework list. Now I know exactly why: it only tries one passive read plus one HTTP probe, and its regex rules are narrow. Nmap sends protocol-specific probes (actually speaks SMB, reads telnet's negotiation bytes) built from 20+ years of other people's fingerprints.
+- One spot VulnScout won: port 3000 (Juice Shop) sends no name at all. Nmap guessed "ppp?" — wrong. VulnScout correctly said "unknown" instead of bluffing. Worth saying in an interview: a smaller tool that knows what it doesn't know can beat a bigger one that guesses.
+- Also learned: `connect_ex`/banner grabbing needs the target fully booted — Docker Desktop had quit between sessions, and the first comparison run showed everything "closed" simply because nothing was listening yet.
