@@ -75,11 +75,11 @@ def print_table(findings):
     if not findings:
         print("No open ports found.")
         return
-    print(f"{'HOST':<16}{'PORT':<7}{'SERVICE':<12}{'PRODUCT':<20}{'VERSION':<10}CONF")
-    print("-" * 72)
+    print(f"{'HOST':<16}{'PORT':<7}{'SERVICE':<12}{'PRODUCT':<20}{'VERSION':<19}CONF")
+    print("-" * 81)
     for f in findings:
         print(f"{f['ip']:<16}{f['port']:<7}{f['service']:<12}{(f['product'] or '-'):<20}"
-              f"{(f['version'] or '-'):<10}{f['confidence']}")
+              f"{(f['version'] or '-'):<19}{f['confidence']}")
 
 
 def main(argv=None):
